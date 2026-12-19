@@ -1,7 +1,7 @@
 const appEl = document.getElementById("app");
 
 let currentIndex = 0;
-const answers = {};
+let answers = {};
 
 // Clears the screen container before drawing new elements.
 function clearApp() {
@@ -40,7 +40,6 @@ function handleOptionClick(question, optionValue) {
   } else {
     answers[question.id] = optionValue;
   }
-  console.log("answers:", answers);
   renderQuestion();
 }
 
@@ -86,22 +85,90 @@ function handleNext(errorEl) {
   }
 }
 
-// Shows the placeholder result screen after finishing or stopping early.
+// Resets all saved answers and returns to the first question.
+function handleRestart() {
+  answers = {};
+  currentIndex = 0;
+  renderQuestion();
+}
+
+// Creates one product card element using only facts from products.js.
+function createProductCard(product) {
+  const card = document.createElement("div");
+  card.className = "product-card";
+
+  const nameEl = document.createElement("h2");
+  nameEl.className = "product-name";
+  nameEl.textContent = product.name;
+  card.appendChild(nameEl);
+
+  if (product.collection) {
+    const collectionEl = document.createElement("p");
+    collectionEl.className = "product-collection";
+    collectionEl.textContent = product.collection;
+    card.appendChild(collectionEl);
+  }
+
+  if (product.inStock === false) {
+    const stockEl = document.createElement("p");
+    stockEl.className = "out-of-stock";
+    stockEl.textContent = "Моментално нема на залиха";
+    card.appendChild(stockEl);
+  }
+
+  if (typeof product.price === "number") {
+    const priceEl = document.createElement("p");
+    priceEl.className = "product-price";
+    priceEl.textContent = `Ориентациона цена: ${product.price} ден.`;
+    card.appendChild(priceEl);
+  }
+
+  if (product.url) {
+    const linkEl = document.createElement("a");
+    linkEl.className = "product-link";
+    linkEl.href = product.url;
+    linkEl.target = "_blank";
+    linkEl.rel = "noopener";
+    linkEl.textContent = "Погледни на puraperla.mk";
+    card.appendChild(linkEl);
+  }
+
+  return card;
+}
+
+// Shows the recommended routine cards, disclaimer, and restart button.
 function showResult(finalAnswers) {
   clearApp();
-  console.log("Final answers:", finalAnswers);
+  const routine = getRoutine(finalAnswers);
 
-  const title = document.createElement("h2");
+  if (routine.missing.length > 0) {
+    console.warn("Missing products in routine:", routine.missing);
+  }
+
+  const title = document.createElement("h1");
   title.className = "question-text";
-  title.textContent = "Result coming soon";
+  title.textContent = "Вашата рутина";
   appEl.appendChild(title);
 
-  const backBtn = document.createElement("button");
-  backBtn.type = "button";
-  backBtn.className = "nav-btn";
-  backBtn.textContent = "Назад";
-  backBtn.addEventListener("click", renderQuestion);
-  appEl.appendChild(backBtn);
+  const list = document.createElement("div");
+  list.className = "result-list";
+  routine.products.forEach((product) => {
+    list.appendChild(createProductCard(product));
+  });
+  appEl.appendChild(list);
+
+  const disclaimer = document.createElement("p");
+  disclaimer.className = "disclaimer";
+  disclaimer.textContent =
+    "Овој советник дава општи предлози за нега, не медицински совет. За проблеми со кожата, консултирајте дерматолог.";
+  appEl.appendChild(disclaimer);
+
+  const restartBtn = document.createElement("button");
+  restartBtn.type = "button";
+  restartBtn.className = "nav-btn primary";
+  restartBtn.textContent = "Почни одново";
+  restartBtn.addEventListener("click", handleRestart);
+  appEl.appendChild(restartBtn);
 }
 
 // Renders the current question screen with progress, options, and navigation.

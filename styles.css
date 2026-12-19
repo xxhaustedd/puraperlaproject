@@ -93,3 +93,66 @@ body {
   opacity: 0.4;
   cursor: not-allowed;
 }
+
+.result-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.product-card {
+  padding: 14px;
+  background-color: #fafafa;
+  border: 1px solid #dddddd;
+  border-radius: 10px;
+}
+
+.product-name {
+  margin: 0 0 4px;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.product-collection {
+  margin: 0 0 8px;
+  font-size: 0.9rem;
+  color: #666666;
+}
+
+.out-of-stock {
+  display: inline-block;
+  margin: 0 0 8px;
+  padding: 2px 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #b00020;
+  background-color: #fdecea;
+  border-radius: 6px;
+}
+
+.product-price {
+  margin: 0 0 8px;
+  font-size: 0.95rem;
+  color: #333333;
+}
+
+.product-link {
+  display: inline-block;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #222222;
+  text-decoration: underline;
+}
+
+.disclaimer {
+  margin: 0 0 16px;
+  padding-top: 12px;
+  border-top: 1px solid #eeeeee;
+  font-size: 0.85rem;
+  color: #555555;
+}
+
+.app > .nav-btn {
+  width: 100%;
+}
