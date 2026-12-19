@@ -1,0 +1,95 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 16px;
+  font-family: system-ui, -apple-system, sans-serif;
+  background-color: #f5f5f5;
+  color: #222222;
+  line-height: 1.45;
+}
+
+.app {
+  max-width: 480px;
+  margin: 0 auto;
+  background-color: #ffffff;
+  border: 1px solid #dddddd;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.progress {
+  margin: 0 0 8px;
+  font-size: 0.9rem;
+  color: #666666;
+}
+
+.question-text {
+  margin: 0 0 16px;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.option-btn {
+  width: 100%;
+  min-height: 44px;
+  padding: 12px 14px;
+  text-align: left;
+  font-size: 1rem;
+  color: #222222;
+  background-color: #fafafa;
+  border: 1px solid #cccccc;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.option-btn.selected {
+  background-color: #e8eef5;
+  border-color: #3b5998;
+  font-weight: 600;
+}
+
+.error-msg {
+  min-height: 20px;
+  margin: 0 0 12px;
+  font-size: 0.95rem;
+  color: #b00020;
+}
+
+.nav-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.nav-btn {
+  flex: 1;
+  min-height: 44px;
+  padding: 10px 16px;
+  font-size: 1rem;
+  border: 1px solid #cccccc;
+  border-radius: 8px;
+  background-color: #ffffff;
+  color: #222222;
+  cursor: pointer;
+}
+
+.nav-btn.primary {
+  background-color: #222222;
+  border-color: #222222;
+  color: #ffffff;
+}
+
+.nav-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
