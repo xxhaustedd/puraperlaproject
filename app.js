@@ -61,7 +61,7 @@ function createOptionButton(question, option) {
 function handleBack() {
   if (currentIndex > 0) {
     currentIndex -= 1;
-    renderQuestion(true);
+    renderQuestion("back");
   }
 }
 
@@ -80,7 +80,7 @@ function handleNext(errorEl) {
 
   if (currentIndex < QUESTIONS.length - 1) {
     currentIndex += 1;
-    renderQuestion(true);
+    renderQuestion("next");
   } else {
     showResult(answers);
   }
@@ -91,7 +91,7 @@ function handleRestart() {
   answers = {};
   currentIndex = 0;
   lastProgressPercent = 0;
-  renderQuestion(true);
+  renderQuestion("next");
 }
 
 // Creates one product card element using only facts from products.js.
@@ -174,7 +174,7 @@ function showResult(finalAnswers) {
 }
 
 // Renders the current question screen with progress, options, and navigation.
-function renderQuestion(shouldAnimate = false) {
+function renderQuestion(direction = "none") {
   clearApp();
   const question = QUESTIONS[currentIndex];
 
@@ -203,9 +203,12 @@ function renderQuestion(shouldAnimate = false) {
   lastProgressPercent = newPercent;
 
   const questionStage = document.createElement("div");
-  questionStage.className = shouldAnimate
-    ? "question-stage question-enter"
-    : "question-stage";
+  questionStage.className = "question-stage";
+  if (direction === "next") {
+    questionStage.classList.add("question-enter-next");
+  } else if (direction === "back") {
+    questionStage.classList.add("question-enter-back");
+  }
 
   const heading = document.createElement("h1");
   heading.className = "question-text";
@@ -214,8 +217,12 @@ function renderQuestion(shouldAnimate = false) {
 
   const optionsWrap = document.createElement("div");
   optionsWrap.className = "options";
-  question.options.forEach((option) => {
-    optionsWrap.appendChild(createOptionButton(question, option));
+  question.options.forEach((option, index) => {
+    const btn = createOptionButton(question, option);
+    if (direction !== "none") {
+      btn.style.animationDelay = `${index * 70}ms`;
+    }
+    optionsWrap.appendChild(btn);
   });
   questionStage.appendChild(optionsWrap);
 
@@ -273,7 +280,7 @@ function showWelcome() {
   startBtn.type = "button";
   startBtn.className = "nav-btn primary welcome-btn";
   startBtn.textContent = "Започни";
-  startBtn.addEventListener("click", () => renderQuestion(true));
+  startBtn.addEventListener("click", () => renderQuestion("next"));
   welcomeWrap.appendChild(startBtn);
 
   appEl.appendChild(welcomeWrap);
