@@ -246,4 +246,37 @@ function renderQuestion(shouldAnimate = false) {
   appEl.appendChild(navRow);
 }
 
-renderQuestion();
+// Shows the calm welcome screen before the first question.
+function showWelcome() {
+  clearApp();
+
+  const welcomeWrap = document.createElement("div");
+  welcomeWrap.className = "welcome-screen";
+
+  const pearl = document.createElement("div");
+  pearl.className = "welcome-pearl";
+  pearl.setAttribute("aria-hidden", "true");
+  welcomeWrap.appendChild(pearl);
+
+  const heading = document.createElement("h1");
+  heading.className = "welcome-title";
+  heading.textContent = "Откријте го вашиот ритуал";
+  welcomeWrap.appendChild(heading);
+
+  const copy = document.createElement("p");
+  copy.className = "welcome-text";
+  copy.textContent =
+    "Одговорете на неколку прашања и добијте предлог за нега од Pura Perla.";
+  welcomeWrap.appendChild(copy);
+
+  const startBtn = document.createElement("button");
+  startBtn.type = "button";
+  startBtn.className = "nav-btn primary welcome-btn";
+  startBtn.textContent = "Започни";
+  startBtn.addEventListener("click", () => renderQuestion(true));
+  welcomeWrap.appendChild(startBtn);
+
+  appEl.appendChild(welcomeWrap);
+}
+
+showWelcome();
