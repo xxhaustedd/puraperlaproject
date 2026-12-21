@@ -1,92 +1,176 @@
+:root {
+  --bg: #FFFFFF;
+  --page-bg: #F7F5F2;
+  --card-bg: #FAFAFA;
+  --border: #E8E8E8;
+  --text: #1F1F1F;
+  --text-muted: #666666;
+  --accent: #F0A432;
+  --accent-tint: #FFF4E0;
+  --error: #B00020;
+  --error-bg: #FDECEA;
+  --font-main: "Montserrat", system-ui, Arial, sans-serif;
+}
+
 * {
   box-sizing: border-box;
 }
 
 body {
   margin: 0;
-  padding: 16px;
-  font-family: system-ui, -apple-system, sans-serif;
-  background-color: #f5f5f5;
-  color: #222222;
-  line-height: 1.45;
+  padding: 24px 16px 40px;
+  font-family: var(--font-main);
+  font-size: 16px;
+  background-color: var(--page-bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.brand-header {
+  max-width: 480px;
+  margin: 0 auto 22px;
+  text-align: center;
+  padding-top: 4px;
+}
+
+.brand-wordmark {
+  font-size: 1.75rem;
+  font-weight: 300;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--text);
+  line-height: 1.2;
+}
+
+.brand-tagline {
+  margin-top: 6px;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.brand-subtitle {
+  margin: 12px 0 0;
+  font-size: 17px;
+  font-weight: 400;
+  color: var(--text-muted);
 }
 
 .app {
   max-width: 480px;
   margin: 0 auto;
-  background-color: #ffffff;
-  border: 1px solid #dddddd;
-  border-radius: 12px;
-  padding: 20px;
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px 18px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
 }
 
 .progress {
-  margin: 0 0 8px;
-  font-size: 0.9rem;
-  color: #666666;
+  margin: 0 0 18px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--accent);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-muted);
 }
 
 .question-text {
-  margin: 0 0 16px;
-  font-size: 1.2rem;
+  margin: 0 0 20px;
+  font-size: 23px;
   font-weight: 600;
+  line-height: 1.35;
+  color: var(--text);
 }
 
 .options {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  margin-bottom: 16px;
+  gap: 12px;
+  margin-bottom: 18px;
 }
 
 .option-btn {
   width: 100%;
-  min-height: 44px;
-  padding: 12px 14px;
+  min-height: 56px;
+  padding: 16px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
   text-align: left;
-  font-size: 1rem;
-  color: #222222;
-  background-color: #fafafa;
-  border: 1px solid #cccccc;
-  border-radius: 8px;
+  font-family: inherit;
+  font-size: 18px;
+  line-height: 1.4;
+  color: var(--text);
+  background-color: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
   cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.option-btn:hover {
+  border-color: var(--accent);
 }
 
 .option-btn.selected {
-  background-color: #e8eef5;
-  border-color: #3b5998;
+  background-color: var(--accent-tint);
+  border-color: var(--accent);
   font-weight: 600;
 }
 
+.option-btn.selected::after {
+  content: "✓";
+  color: var(--accent);
+  font-size: 18px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
 .error-msg {
-  min-height: 20px;
-  margin: 0 0 12px;
-  font-size: 0.95rem;
-  color: #b00020;
+  min-height: 22px;
+  margin: 0 0 14px;
+  font-size: 15px;
+  color: var(--error);
 }
 
 .nav-row {
   display: flex;
   justify-content: space-between;
-  gap: 10px;
+  gap: 12px;
 }
 
 .nav-btn {
   flex: 1;
-  min-height: 44px;
-  padding: 10px 16px;
-  font-size: 1rem;
-  border: 1px solid #cccccc;
-  border-radius: 8px;
-  background-color: #ffffff;
-  color: #222222;
+  min-height: 56px;
+  padding: 14px 20px;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 500;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background-color: var(--bg);
+  color: var(--text);
   cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+}
+
+.nav-btn:hover:not(:disabled) {
+  border-color: var(--text);
 }
 
 .nav-btn.primary {
-  background-color: #222222;
-  border-color: #222222;
-  color: #ffffff;
+  background-color: var(--text);
+  border-color: var(--text);
+  color: var(--bg);
+  font-weight: 600;
+}
+
+.nav-btn.primary:hover:not(:disabled) {
+  opacity: 0.9;
 }
 
 .nav-btn:disabled {
@@ -95,64 +179,98 @@ body {
 }
 
 .result-list {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin-bottom: 16px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-bottom: 20px;
 }
 
 .product-card {
-  padding: 14px;
-  background-color: #fafafa;
-  border: 1px solid #dddddd;
-  border-radius: 10px;
+  padding: 20px 18px;
+  background-color: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
 }
 
 .product-name {
-  margin: 0 0 4px;
-  font-size: 1.05rem;
+  margin: 0 0 6px;
+  font-size: 1.1rem;
   font-weight: 600;
+  color: var(--text);
 }
 
 .product-collection {
-  margin: 0 0 8px;
+  margin: 0 0 10px;
   font-size: 0.9rem;
-  color: #666666;
+  color: var(--text-muted);
 }
 
 .out-of-stock {
   display: inline-block;
-  margin: 0 0 8px;
-  padding: 2px 8px;
+  margin: 0 0 10px;
+  padding: 4px 10px;
   font-size: 0.85rem;
   font-weight: 600;
-  color: #b00020;
-  background-color: #fdecea;
+  color: var(--error);
+  background-color: var(--error-bg);
   border-radius: 6px;
 }
 
 .product-price {
-  margin: 0 0 8px;
+  margin: 0 0 10px;
   font-size: 0.95rem;
-  color: #333333;
+  color: var(--text);
 }
 
 .product-link {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-size: 0.95rem;
   font-weight: 600;
-  color: #222222;
+  color: var(--text);
   text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 4px;
+  transition: opacity 0.2s ease;
+}
+
+.product-link:hover {
+  opacity: 0.75;
 }
 
 .disclaimer {
-  margin: 0 0 16px;
-  padding-top: 12px;
-  border-top: 1px solid #eeeeee;
+  margin: 0 0 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
   font-size: 0.85rem;
-  color: #555555;
+  color: var(--text-muted);
 }
 
 .app > .nav-btn {
   width: 100%;
+}
+
+@media (min-width: 768px) {
+  .brand-header {
+    max-width: 760px;
+    margin-bottom: 28px;
+  }
+
+  .brand-wordmark {
+    font-size: 2.1rem;
+  }
+
+  .app {
+    max-width: 760px;
+    padding: 40px;
+  }
+
+  .question-text {
+    font-size: 28px;
+  }
+
+  .result-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
