@@ -2,6 +2,7 @@ const appEl = document.getElementById("app");
 
 let currentIndex = 0;
 let answers = {};
+let lastProgressPercent = 0;
 
 // Clears the screen container before drawing new elements.
 function clearApp() {
@@ -60,7 +61,7 @@ function createOptionButton(question, option) {
 function handleBack() {
   if (currentIndex > 0) {
     currentIndex -= 1;
-    renderQuestion();
+    renderQuestion(true);
   }
 }
 
@@ -79,7 +80,7 @@ function handleNext(errorEl) {
 
   if (currentIndex < QUESTIONS.length - 1) {
     currentIndex += 1;
-    renderQuestion();
+    renderQuestion(true);
   } else {
     showResult(answers);
   }
@@ -89,7 +90,8 @@ function handleNext(errorEl) {
 function handleRestart() {
   answers = {};
   currentIndex = 0;
-  renderQuestion();
+  lastProgressPercent = 0;
+  renderQuestion(true);
 }
 
 // Creates one product card element using only facts from products.js.
@@ -172,7 +174,7 @@ function showResult(finalAnswers) {
 }
 
 // Renders the current question screen with progress, options, and navigation.
-function renderQuestion() {
+function renderQuestion(shouldAnimate = false) {
   clearApp();
   const question = QUESTIONS[currentIndex];
 
@@ -181,17 +183,43 @@ function renderQuestion() {
   progress.textContent = `Прашање ${currentIndex + 1} од ${QUESTIONS.length}`;
   appEl.appendChild(progress);
 
+  const progressTrack = document.createElement("div");
+  progressTrack.className = "progress-track";
+  const progressFill = document.createElement("div");
+  progressFill.className = "progress-fill";
+
+  const newPercent = ((currentIndex + 1) / QUESTIONS.length) * 100;
+  if (newPercent !== lastProgressPercent) {
+    progressFill.style.width = `${lastProgressPercent}%`;
+    progressTrack.appendChild(progressFill);
+    appEl.appendChild(progressTrack);
+    void progressFill.offsetWidth;
+    progressFill.style.width = `${newPercent}%`;
+  } else {
+    progressFill.style.width = `${newPercent}%`;
+    progressTrack.appendChild(progressFill);
+    appEl.appendChild(progressTrack);
+  }
+  lastProgressPercent = newPercent;
+
+  const questionStage = document.createElement("div");
+  questionStage.className = shouldAnimate
+    ? "question-stage question-enter"
+    : "question-stage";
+
   const heading = document.createElement("h1");
   heading.className = "question-text";
   heading.textContent = question.text;
-  appEl.appendChild(heading);
+  questionStage.appendChild(heading);
 
   const optionsWrap = document.createElement("div");
   optionsWrap.className = "options";
   question.options.forEach((option) => {
     optionsWrap.appendChild(createOptionButton(question, option));
   });
-  appEl.appendChild(optionsWrap);
+  questionStage.appendChild(optionsWrap);
+
+  appEl.appendChild(questionStage);
 
   const errorEl = document.createElement("p");
   errorEl.className = "error-msg";
