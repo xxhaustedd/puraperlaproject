@@ -286,10 +286,6 @@ body {
     font-size: 28px;
   }
 
-  .result-list {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
   .welcome-title {
     font-size: 28px;
   }
@@ -450,6 +446,87 @@ body {
   animation: optionFadeUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
+.loading-screen {
+  padding: 48px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.loading-text {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.ritual-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.ritual-title {
+  margin: 0;
+}
+
+.ritual-check {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ritual-check-circle {
+  stroke-dasharray: 64;
+  stroke-dashoffset: 64;
+  animation: drawStroke 0.45s ease-out forwards;
+}
+
+.ritual-check-mark {
+  stroke-dasharray: 20;
+  stroke-dashoffset: 20;
+  animation: drawStroke 0.3s ease-out 0.25s forwards;
+}
+
+@keyframes drawStroke {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.profile-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.profile-chip {
+  padding: 6px 12px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+  background-color: var(--accent-tint);
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+}
+
+.product-card-enter {
+  animation: optionFadeUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.result-save-btn {
+  width: 100%;
+  margin-bottom: 12px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .progress-fill {
     transition: none;
@@ -461,12 +538,19 @@ body {
   .question-enter-back .question-text,
   .question-enter-next .option-btn,
   .question-enter-back .option-btn,
+  .product-card-enter,
   .welcome-pearl,
   .welcome-screen::before {
     animation: none;
     opacity: 1;
     transform: none;
     filter: none;
+  }
+
+  .ritual-check-circle,
+  .ritual-check-mark {
+    animation: none;
+    stroke-dashoffset: 0;
   }
 
   .option-btn,
