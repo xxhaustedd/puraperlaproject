@@ -4,6 +4,10 @@ let currentIndex = 0;
 let answers = {};
 let lastProgressPercent = 0;
 
+const MISSING_PRODUCT_LABELS = {
+  "Lavender soap (not on the shop yet)": "Сапун од лаванда"
+};
+
 // Clears the screen container before drawing new elements.
 function clearApp() {
   while (appEl.firstChild) {
@@ -452,6 +456,16 @@ function showResult(finalAnswers) {
     list.appendChild(card);
   });
   appEl.appendChild(list);
+
+  if (routine.missing.length > 0) {
+    const missingNote = document.createElement("p");
+    missingNote.className = "missing-note";
+    const missingLabels = routine.missing.map(
+      (item) => MISSING_PRODUCT_LABELS[item] || item
+    );
+    missingNote.textContent = `Во овој ритуал спаѓа и производ што сè уште не е достапен во продавницата: ${missingLabels.join(", ")}`;
+    appEl.appendChild(missingNote);
+  }
 
   const disclaimer = document.createElement("p");
   disclaimer.className = "disclaimer";

@@ -527,6 +527,17 @@ body {
   margin-bottom: 12px;
 }
 
+.missing-note {
+  margin: 0 0 18px;
+  padding: 12px 14px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-muted);
+  background-color: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .progress-fill {
     transition: none;
