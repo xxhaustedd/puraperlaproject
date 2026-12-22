@@ -1,34 +1,46 @@
-# Pura Perla starter kit
+# Pura Perla – Clean Skin Ritual Advisor
 
-Everything you need to start the Pura Perla Clean Skin Ritual Advisor (Module 3).
+A skincare advisor for Pura Perla, a Macedonian organic cosmetics brand. The customer answers a short questionnaire in Macedonian and gets a suggested routine made of real Pura Perla products.
 
-## Start here
-1. Unzip this folder into your portfolio project (or open it as a new workspace in Antigravity).
-2. Read SPEC.md: what to build, the rules, and "Done when".
-3. Antigravity reads AGENTS.md by itself. It tells the agent how to help you.
-4. Open prompts.md and go step by step. Use Planning mode for the build steps.
-5. After each step: test in the browser, run /explain, then /commit.
+**Live site:** https://puraperlaproject.netlify.app
 
-## What's inside
-| File | What it is |
+## What it does
+
+- Welcome screen, then one question at a time with a progress bar and a back button
+- Normal skin gets the Basic routine straight away (the questions stop early)
+- Result screen with a short skin profile and product cards: name, collection, orientation price, shop link and an out-of-stock label when needed
+- **Extra feature:** download the routine as an image (ritual card). It contains no prices, answers or skin profile
+- Works on phones and respects the "reduce motion" setting
+
+## How the routine is chosen
+
+1. `getFlags(answers)` turns the answers into true/false flags, such as `oily`, `pores` or `over20`.
+2. `getRoutine(answers)` returns the Basic routine for normal skin.
+3. Otherwise it checks the routine sets in the client's order (1, 2, 3, 4, 6, 5). A set matches when every flag in `needs` is true and no flag in `mustNot` is true.
+4. The first matching set wins. If none matches, the Basic routine is used.
+
+## Files
+
+| File | Purpose |
 |---|---|
-| SPEC.md | One-page spec. Paste it to the agent if it needs context. |
-| AGENTS.md | Rules the agent follows in this folder (plain JS, no innerHTML, small steps, explain). |
-| prompts.md | Copy-ready prompts, in order. |
-| .agents/workflows/ | Slash commands for Antigravity: /explain, /check, /commit. |
-| products.js | `PRODUCTS`: the 43 products from puraperla.mk, with a `gender` field. |
-| products.json | The same products as JSON. |
-| questions.js | `QUESTIONS`: the client's questions, gender and age first. |
-| rules.js | `FLAGS`, `ROUTINE_SETS`, `BASIC_ROUTINE`: the client's decision matrix. |
-| test-cases.js | `TEST_CASES` and `runTests(getRoutine)` to check your logic. |
-| data.js | `SAMPLE_WEATHER` for the optional weather tip. |
-| decision-matrix.md, test-cases.md, client-questions.md | The same data, easy to read. |
+| `app.html` | The page |
+| `app.js` | Screens, buttons, result and ritual card |
+| `logic.js` | `getFlags()` and `getRoutine()` |
+| `styles.css` | Design and animations |
+| `questions.js`, `products.js`, `rules.js` | Client data (not edited) |
+| `test-cases.js` | 14 test cases from the client |
+| `_redirects` | Opens `app.html` on the main address |
 
-Click through the decision matrix: https://pura-perla-answer-tree.vercel.app
+## Run and test
 
-## Good to know
-- Prices were copied from puraperla.mk on 2026-12-15 and can be outdated. The shop page is
-  always right. Show them as "ориентациона цена" next to the link, or leave them out.
-- `gender` does not change the routine. It is there for a catalogue filter or extras.
-- The weather tip and the catalogue are optional. One small, well-made extra makes your app stand out.
-- Don't edit products.js, questions.js, rules.js or test-cases.js. Your code goes in app.js.
+Open `app.html` in a browser. To test the routine logic, open the console (F12) and run:
+
+```js
+runTests(getRoutine)
+```
+
+Expected result: 14 of 14 tests passed.
+
+## Note
+
+This advisor gives general skincare suggestions, not medical advice. Prices are for orientation only; check puraperla.mk for current prices.
